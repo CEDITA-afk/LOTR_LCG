@@ -1,0 +1,6 @@
+{
+  "name": "LOTR LCG Tabletop",
+  "description": "Fully scripted digital tabletop for The Lord of the Rings: The Card Game with deckbuilder, local scan matching, and tactical MTG Arena-style play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

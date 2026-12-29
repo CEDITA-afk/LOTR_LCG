@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-arena: #0b0e14;
+  --color-surface: #131823;
+  --color-surface-elevated: #1a2130;
+  --color-border-subtle: rgba(148, 163, 184, 0.16);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Arena tactical felt/obsidian subtle grid */
+.arena-bg {
+  background-color: #0b0e14;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(28, 39, 60, 0.55) 0%, rgba(11, 14, 20, 0.96) 75%),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Custom slim scrollbars for decklists, hand, and log */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 3px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes targetGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.9), 0 0 18px rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 1), 0 0 26px rgba(245, 158, 11, 0.7);
+  }
+}
+
+.glow-target {
+  animation: targetGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes playableGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.9), 0 0 16px rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px rgba(52, 211, 153, 1), 0 0 24px rgba(16, 185, 129, 0.58);
+  }
+}
+
+.glow-playable {
+  animation: playableGlow 1.9s ease-in-out infinite;
+}
